@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIDIA — Fare i Denti in Albania</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --blue: #1B4F72;
+  --blue-light: #2E86C1;
+  --blue-pale: #D6EAF8;
+  --teal: #0E6655;
+  --teal-light: #1ABC9C;
+  --cream: #FAFAF7;
+  --white: #FFFFFF;
+  --dark: #0D1B2A;
+  --gray: #7F8C8D;
+  --light-gray: #ECF0F1;
+  --text: #1A252F;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.2rem 5rem;
+  background: rgba(250,250,247,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(27,79,114,0.1);
+}
+
+.nav-brand { display: flex; align-items: baseline; gap: 0.75rem; text-decoration: none; }
+.nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 600; color: var(--blue); letter-spacing: 3px; }
+.nav-tagline { font-size: 0.65rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gray); display: none; }
+
+.nav-links { display: flex; align-items: center; gap: 2.5rem; list-style: none; }
+.nav-links a { color: var(--text); text-decoration: none; font-size: 0.85rem; font-weight: 400; letter-spacing: 0.5px; transition: color 0.3s; }
+.nav-links a:hover { color: var(--blue); }
+
+.nav-cta {
+  background: var(--blue); color: var(--white) !important;
+  padding: 0.65rem 1.6rem; border-radius: 2px;
+  font-size: 0.8rem !important; font-weight: 500 !important; letter-spacing: 1px;
+  transition: background 0.3s !important;
+}
+.nav-cta:hover { background: var(--blue-light) !important; }
+
+/* HERO */
+#hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  overflow: hidden;
+  padding-top: 80px;
+}
+
+.hero-left {
+  background: var(--dark);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 6rem 5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-left::before {
+  content: '';
+  position: absolute; top: -100px; left: -100px;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(46,134,193,0.15) 0%, transparent 70%);
+}
+
+.hero-left::after {
+  content: 'FIDIA';
+  position: absolute; bottom: -2rem; right: -1rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 12rem; font-weight: 600;
+  color: rgba(255,255,255,0.03);
+  line-height: 1; pointer-events: none;
+  letter-spacing: -5px;
+}
+
+.hero-eyebrow {
+  display: flex; align-items: center; gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.hero-eyebrow-line { width: 40px; height: 1px; background: var(--teal-light); }
+.hero-eyebrow-text { font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; color: var(--teal-light); }
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.8rem, 4vw, 4.5rem);
+  font-weight: 300; line-height: 1.15;
+  color: var(--white); margin-bottom: 2rem;
+}
+
+.hero-title em { font-style: italic; color: var(--teal-light); }
+
+.hero-subtitle {
+  font-size: 0.95rem; font-weight: 300; color: rgba(255,255,255,0.55);
+  line-height: 1.9; max-width: 400px; margin-bottom: 3rem;
+}
+
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+.btn-solid {
+  background: var(--teal-light); color: var(--dark);
+  padding: 1rem 2rem; border: none; border-radius: 2px;
+  font-family: 'DM Sans', sans-serif; font-size: 0.82rem; font-weight: 500;
+  letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer;
+  text-decoration: none; display: inline-block; transition: background 0.3s, transform 0.2s;
+}
+.btn-solid:hover { background: #48C9B0; transform: translateY(-2px); }
+
+.btn-ghost {
+  background: transparent; color: rgba(255,255,255,0.7);
+  padding: 1rem 2rem; border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 2px; font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem; font-weight: 400; letter-spacing: 1.5px;
+  text-transform: uppercase; cursor: pointer;
+  text-decoration: none; display: inline-block; transition: all 0.3s;
+}
+.btn-ghost:hover { border-color: var(--teal-light); color: var(--teal-light); }
+
+.hero-right {
+  background: var(--blue-pale);
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  padding: 6rem 4rem; gap: 2rem; position: relative;
+}
+
+.hero-stats {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; width: 100%; max-width: 400px;
+}
+
+.stat-card {
+  background: var(--white); padding: 2rem 1.5rem;
+  border-radius: 4px; box-shadow: 0 4px 24px rgba(27,79,114,0.08);
+  border-left: 3px solid var(--blue);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.stat-card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(27,79,114,0.14); }
+.stat-card:nth-child(2) { border-left-color: var(--teal-light); }
+.stat-card:nth-child(3) { border-left-color: var(--teal); }
+.stat-card:nth-child(4) { border-left-color: var(--blue-light); }
+
+.stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-weight: 600; color: var(--blue); line-height: 1; }
+.stat-label { font-size: 0.75rem; color: var(--gray); margin-top: 0.4rem; line-height: 1.4; }
+
+.hero-flag {
+  display: flex; align-items: center; gap: 1rem;
+  background: var(--white); padding: 1.2rem 1.8rem;
+  border-radius: 4px; width: 100%; max-width: 400px;
+  box-shadow: 0 2px 16px rgba(27,79,114,0.06);
+}
+.flag-emoji { font-size: 1.8rem; }
+.flag-text { font-size: 0.8rem; color: var(--gray); line-height: 1.6; }
+.flag-text strong { display: block; color: var(--text); font-weight: 500; font-size: 0.9rem; }
+
+/* SAVINGS BANNER */
+.savings-banner {
+  background: var(--blue); color: var(--white);
+  padding: 1.5rem 5rem;
+  display: flex; align-items: center; justify-content: center; gap: 4rem;
+  flex-wrap: wrap;
+}
+.saving-item { text-align: center; }
+.saving-pct { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 600; color: var(--teal-light); }
+.saving-label { font-size: 0.75rem; letter-spacing: 1px; color: rgba(255,255,255,0.6); text-transform: uppercase; }
+.saving-sep { width: 1px; height: 40px; background: rgba(255,255,255,0.15); }
+
+/* SECTIONS */
+section { padding: 6rem 5rem; }
+.section-label { font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; color: var(--teal); margin-bottom: 0.75rem; display: block; }
+.section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 300; line-height: 1.2; color: var(--dark); margin-bottom: 0.75rem; }
+.section-rule { width: 50px; height: 2px; background: var(--teal-light); margin-bottom: 3rem; }
+
+/* SERVICES */
+#services { background: var(--white); }
+
+.services-intro {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+  align-items: end; margin-bottom: 4rem;
+}
+.services-intro-text { color: var(--gray); font-size: 0.95rem; line-height: 1.9; }
+
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+
+.service-card {
+  border: 1px solid var(--light-gray); padding: 2.5rem;
+  border-radius: 4px; position: relative; overflow: hidden;
+  transition: all 0.35s ease; cursor: default;
+}
+.service-card::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+  height: 3px; background: var(--teal-light);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.service-card:hover { border-color: transparent; box-shadow: 0 8px 40px rgba(27,79,114,0.1); transform: translateY(-4px); }
+.service-card:hover::after { transform: scaleX(1); }
+
+.service-icon {
+  width: 48px; height: 48px; background: var(--blue-pale);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; margin-bottom: 1.5rem;
+}
+
+.service-name { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; color: var(--dark); margin-bottom: 0.75rem; }
+.service-desc { font-size: 0.85rem; color: var(--gray); line-height: 1.8; margin-bottom: 1.5rem; }
+
+.service-pricing { display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; }
+.price-albania { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 600; color: var(--teal); }
+.price-label { font-size: 0.7rem; color: var(--gray); }
+.price-italy { font-size: 0.8rem; color: var(--gray); text-decoration: line-through; }
+
+/* WHY */
+#why { background: var(--cream); }
+.why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+.why-card {
+  padding: 2rem; text-align: center;
+  border-top: 2px solid var(--light-gray);
+  transition: border-color 0.3s;
+}
+.why-card:hover { border-top-color: var(--teal-light); }
+.why-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+.why-title { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 600; color: var(--dark); margin-bottom: 0.5rem; }
+.why-text { font-size: 0.82rem; color: var(--gray); line-height: 1.8; }
+
+/* HOW IT WORKS */
+#how { background: var(--dark); color: var(--white); }
+#how .section-title { color: var(--white); }
+
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; position: relative; margin-top: 4rem; }
+.steps::before {
+  content: ''; position: absolute;
+  top: 2rem; left: 10%; right: 10%; height: 1px;
+  background: rgba(255,255,255,0.1);
+}
+.step { padding: 0 2rem; position: relative; }
+.step-num {
+  width: 4rem; height: 4rem; border-radius: 50%;
+  background: var(--blue); display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600;
+  color: var(--teal-light); margin-bottom: 2rem; position: relative; z-index: 2;
+  border: 1px solid rgba(46,134,193,0.4);
+}
+.step-title { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 600; color: var(--white); margin-bottom: 0.75rem; }
+.step-text { font-size: 0.82rem; color: rgba(255,255,255,0.45); line-height: 1.8; }
+
+/* CONTACT */
+#contact { background: var(--white); }
+.contact-layout { display: grid; grid-template-columns: 1.1fr 1fr; gap: 6rem; align-items: start; }
+
+.contact-intro p { color: var(--gray); font-size: 0.95rem; line-height: 1.9; margin-bottom: 3rem; }
+
+.contact-methods { display: flex; flex-direction: column; gap: 1.5rem; }
+.contact-method {
+  display: flex; align-items: flex-start; gap: 1.5rem;
+  padding: 1.5rem; border: 1px solid var(--light-gray);
+  border-radius: 4px; transition: border-color 0.3s, box-shadow 0.3s;
+}
+.contact-method:hover { border-color: var(--teal-light); box-shadow: 0 4px 20px rgba(26,188,156,0.08); }
+.method-icon {
+  width: 44px; height: 44px; background: var(--blue-pale);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; flex-shrink: 0;
+}
+.method-label { font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; color: var(--teal); margin-bottom: 0.3rem; }
+.method-value { font-size: 0.95rem; color: var(--dark); font-weight: 500; }
+.method-note { font-size: 0.75rem; color: var(--gray); margin-top: 0.2rem; }
+
+.contact-form {
+  background: var(--dark); padding: 3rem; border-radius: 4px;
+}
+.form-title { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 300; color: var(--white); margin-bottom: 0.5rem; }
+.form-sub { font-size: 0.8rem; color: rgba(255,255,255,0.4); margin-bottom: 2.5rem; }
+
+.fg { margin-bottom: 1.25rem; }
+.fg label { display: block; font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 0.5rem; }
+.fg input, .fg select, .fg textarea {
+  width: 100%; background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--white); padding: 0.85rem 1rem;
+  font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+  border-radius: 2px; outline: none; transition: border-color 0.3s;
+  -webkit-appearance: none;
+}
+.fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--teal-light); }
+.fg select option { background: var(--dark); }
+.fg textarea { resize: vertical; min-height: 100px; }
+
+.fg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+.form-btn {
+  width: 100%; background: var(--teal-light); color: var(--dark);
+  border: none; padding: 1.1rem; border-radius: 2px;
+  font-family: 'DM Sans', sans-serif; font-size: 0.82rem; font-weight: 500;
+  letter-spacing: 2px; text-transform: uppercase; cursor: pointer;
+  margin-top: 0.5rem; transition: background 0.3s;
+}
+.form-btn:hover { background: #48C9B0; }
+
+.form-success { display: none; text-align: center; padding: 2rem 0; }
+.form-success .check { font-size: 3rem; color: var(--teal-light); margin-bottom: 1rem; }
+.form-success h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; color: var(--white); margin-bottom: 0.5rem; }
+.form-success p { font-size: 0.85rem; color: rgba(255,255,255,0.5); line-height: 1.7; }
+
+/* FOOTER */
+footer {
+  background: var(--dark); border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 3rem 5rem;
+  display: grid; grid-template-columns: 1fr auto 1fr;
+  align-items: center; gap: 2rem;
+}
+.footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 600; color: var(--white); letter-spacing: 3px; }
+.footer-tagline { font-size: 0.65rem; color: rgba(255,255,255,0.3); letter-spacing: 1px; text-transform: uppercase; margin-top: 0.2rem; }
+.footer-center { text-align: center; }
+.footer-copy { font-size: 0.75rem; color: rgba(255,255,255,0.25); }
+.footer-flags { font-size: 1.5rem; margin-bottom: 0.5rem; }
+.footer-right { text-align: right; font-size: 0.75rem; color: rgba(255,255,255,0.3); line-height: 1.8; }
+
+/* FADE IN */
+.fi { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.fi.visible { opacity: 1; transform: translateY(0); }
+.fi-d1 { transition-delay: 0.1s; }
+.fi-d2 { transition-delay: 0.2s; }
+.fi-d3 { transition-delay: 0.3s; }
+
+@media (max-width: 960px) {
+  nav { padding: 1rem 2rem; }
+  .nav-links { display: none; }
+  #hero { grid-template-columns: 1fr; }
+  .hero-left { padding: 5rem 2rem 4rem; }
+  .hero-right { padding: 3rem 2rem; }
+  section { padding: 4rem 2rem; }
+  .services-intro { grid-template-columns: 1fr; gap: 1.5rem; }
+  .services-grid { grid-template-columns: 1fr; }
+  .why-grid { grid-template-columns: 1fr 1fr; }
+  .steps { grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .steps::before { display: none; }
+  .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
+  .savings-banner { padding: 1.5rem 2rem; gap: 2rem; }
+  footer { grid-template-columns: 1fr; text-align: center; padding: 2.5rem 2rem; }
+  .footer-right { text-align: center; }
+  .fg-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-brand">
+    <span class="nav-logo">FIDIA</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Albania</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span class="hero-eyebrow-text">Dental Tourism · Albania</span>
+    </div>
+    <h1 class="hero-title">
+      Beautiful smiles.<br>
+      <em>Affordable prices.</em><br>
+      Albania.
+    </h1>
+    <p class="hero-subtitle">
+      FIDIA connects Italian and European patients with Albania's finest dental clinics — saving up to 70% compared to Italian prices, without compromising on quality or care.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-solid">Get Free Quote</a>
+      <a href="#services" class="btn-ghost">View Treatments</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-stats">
+      <div class="stat-card fi">
+        <div class="stat-num">70%</div>
+        <div class="stat-label">Average savings vs Italian prices</div>
+      </div>
+      <div class="stat-card fi fi-d1">
+        <div class="stat-num">1.5h</div>
+        <div class="stat-label">Flight from Italy to Tirana</div>
+      </div>
+      <div class="stat-card fi fi-d2">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Happy patients served</div>
+      </div>
+      <div class="stat-card fi fi-d3">
+        <div class="stat-num">5★</div>
+        <div class="stat-label">Rated by our patients</div>
+      </div>
+    </div>
+    <div class="hero-flag fi">
+      <span class="flag-emoji">🇮🇹 → 🇦🇱</span>
+      <div class="flag-text">
+        <strong>Italy to Albania in 90 minutes</strong>
+        Daily flights from Rome, Milan, Bari & Bologna. We handle transfers & accommodation.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SAVINGS BANNER -->
+<div class="savings-banner fi">
+  <div class="saving-item">
+    <div class="saving-pct">–65%</div>
+    <div class="saving-label">Implants</div>
+  </div>
+  <div class="saving-sep"></div>
+  <div class="saving-item">
+    <div class="saving-pct">–70%</div>
+    <div class="saving-label">Veneers</div>
+  </div>
+  <div class="saving-sep"></div>
+  <div class="saving-item">
+    <div class="saving-pct">–60%</div>
+    <div class="saving-label">Crowns</div>
+  </div>
+  <div class="saving-sep"></div>
+  <div class="saving-item">
+    <div class="saving-pct">–55%</div>
+    <div class="saving-label">Orthodontics</div>
+  </div>
+  <div class="saving-sep"></div>
+  <div class="saving-item">
+    <div class="saving-pct">–50%</div>
+    <div class="saving-label">Whitening</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-intro fi">
+    <div>
+      <span class="section-label">Treatments & Pricing</span>
+      <h2 class="section-title">World-class dentistry at Albanian prices</h2>
+      <div class="section-rule"></div>
+    </div>
+    <p class="services-intro-text">All our partner clinics are equipped with the latest European-standard technology. Every doctor holds internationally recognized qualifications. Prices shown are per unit — contact us for a full personalized quote.</p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card fi">
+      <div class="service-icon">🦷</div>
+      <div class="service-name">Dental Implants</div>
+      <div class="service-desc">Premium titanium implants with ceramic crown, including full osseointegration follow-up and lifetime structural guarantee.</div>
+      <div class="service-pricing">
+        <span class="price-albania">€450</span>
+        <span class="price-label">Albania</span>
+        <span class="price-italy">€1,800 in Italy</span>
+      </div>
+    </div>
+    <div class="service-card fi fi-d1">
+      <div class="service-icon">✨</div>
+      <div class="service-name">Porcelain Veneers</div>
+      <div class="service-desc">Ultra-thin E-max porcelain veneers for a flawless Hollywood smile. Natural look, minimal tooth preparation.</div>
+      <div class="service-pricing">
+        <span class="price-albania">€220</span>
+        <span class="price-label">per tooth</span>
+        <span class="price-italy">€750 in Italy</span>
+      </div>
+    </div>
+    <div class="service-card fi fi-d2">
+      <div class="service-icon">👑</div>
+      <div class="service-name">Zirconia Crowns</div>
+      <div class="service-desc">Full-ceramic zirconia crowns — the gold standard for strength and aesthetics. Matched precisely to your natural tooth color.</div>
+      <div class="service-pricing">
+        <span class="price-albania">€180</span>
+        <span class="price-label">per crown</span>
+        <span class="price-italy">€600 in Italy</span>
+      </div>
+    </div>
+    <div class="service-card fi">
+      <div class="service-icon">😁</div>
+      <div class="service-name">Full Arch (All-on-4)</div>
+      <div class="service-desc">Complete arch restoration using just 4 implants. Fixed, permanent teeth in as little as 3 days. Includes temporary teeth.</div>
+      <div class="service-pricing">
+        <span class="price-albania">€3,500</span>
+        <span class="price-label">per arch</span>
+        <span class="price-italy">€12,000 in Italy</span>
+      </div>
+    </div>
+    <div class="service-card fi fi-d1">
+      <div class="service-icon">🔬</div>
+      <div class="service-name">Invisalign & Braces</div>
+      <div class="service-desc">Clear aligner therapy and traditional orthodontics. Full treatment plans with monthly remote check-ins available.</div>
+      <div class="service-pricing">
+        <span class="price-albania">€1,200</span>
+        <span class="price-label">full treatment</span>
+        <span class="price-italy">€3,500 in Italy</span>
+      </div>
+    </div>
+    <div class="service-card fi fi-d2">
+      <div class="service-icon">⚡</div>
+      <div class="service-name">Teeth Whitening</div>
+      <div class="service-desc">Professional in-clinic laser whitening. Up to 8 shades whiter in a single 90-minute session. Custom trays included.</div>
+      <div class="service-pricing">
+        <span class="price-albania">€150</span>
+        <span class="price-label">full session</span>
+        <span class="price-italy">€400 in Italy</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY ALBANIA -->
+<section id="why">
+  <div class="fi" style="text-align: center; max-width: 600px; margin: 0 auto 4rem;">
+    <span class="section-label">The FIDIA Advantage</span>
+    <h2 class="section-title">Why choose Albania for dental care?</h2>
+    <div class="section-rule" style="margin: 0 auto 0;"></div>
+  </div>
+  <div class="why-grid">
+    <div class="why-card fi">
+      <span class="why-icon">🏥</span>
+      <div class="why-title">EU-Standard Clinics</div>
+      <p class="why-text">Partner clinics certified under European quality standards with state-of-the-art equipment.</p>
+    </div>
+    <div class="why-card fi fi-d1">
+      <span class="why-icon">🎓</span>
+      <div class="why-title">Qualified Doctors</div>
+      <p class="why-text">Our dentists trained in Italy, Germany and Austria. Many speak Italian fluently.</p>
+    </div>
+    <div class="why-card fi fi-d2">
+      <span class="why-icon">✈️</span>
+      <div class="why-title">Easy to Reach</div>
+      <p class="why-text">Daily direct flights from Rome, Milan, Bari and Bologna. Under 2 hours travel time.</p>
+    </div>
+    <div class="why-card fi fi-d3">
+      <span class="why-icon">🤝</span>
+      <div class="why-title">Full Assistance</div>
+      <p class="why-text">We coordinate transfers, hotel, appointments and post-treatment follow-up. All inclusive.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="fi">
+    <span class="section-label" style="color: var(--teal-light);">Simple Process</span>
+    <h2 class="section-title">How it works</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="steps">
+    <div class="step fi">
+      <div class="step-num">1</div>
+      <div class="step-title">Contact Us</div>
+      <p class="step-text">Send us your dental X-rays or a description of what you need. Our team responds within 24 hours.</p>
+    </div>
+    <div class="step fi fi-d1">
+      <div class="step-num">2</div>
+      <div class="step-title">Get Your Quote</div>
+      <p class="step-text">Receive a detailed, personalized treatment plan and price quote — completely free with no obligation.</p>
+    </div>
+    <div class="step fi fi-d2">
+      <div class="step-num">3</div>
+      <div class="step-title">Book & Travel</div>
+      <p class="step-text">We handle clinic booking, airport transfer and hotel. You just show up and relax.</p>
+    </div>
+    <div class="step fi fi-d3">
+      <div class="step-num">4</div>
+      <div class="step-title">Go Home Smiling</div>
+      <p class="step-text">Complete your treatment and return home with a beautiful smile. We follow up remotely.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-layout">
+    <div class="contact-intro fi">
+      <span class="section-label">Get in Touch</span>
+      <h2 class="section-title">Start your smile journey</h2>
+      <div class="section-rule"></div>
+      <p>Whether you have questions, want a free quote, or are ready to book — our team is here to help you in Italian, English and Albanian. No commitment required.</p>
+
+      <div class="contact-methods">
+        <div class="contact-method">
+          <div class="method-icon">📞</div>
+          <div>
+            <div class="method-label">Phone & WhatsApp</div>
+            <div class="method-value">+355 69 123 4567</div>
+            <div class="method-note">Mon–Sat, 09:00–19:00 CET</div>
+          </div>
+        </div>
+        <div class="contact-method">
+          <div class="method-icon">✉️</div>
+          <div>
+            <div class="method-label">Email</div>
+            <div class="method-value">info@fidia-albania.com</div>
+            <div class="method-note">We reply within 24 hours</div>
+          </div>
+        </div>
+        <div class="contact-method">
+          <div class="method-icon">📍</div>
+          <div>
+            <div class="method-label">Clinic Location</div>
+            <div class="method-value">Rruga Myslym Shyri, Tirana</div>
+            <div class="method-note">Airport pickup available</div>
+          </div>
+        </div>
+        <div class="contact-method">
+          <div class="method-icon">💬</div>
+          <div>
+            <div class="method-label">Instagram</div>
+            <div class="method-value">@fidia.albania</div>
+            <div class="method-note">Before & after results, patient stories</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form fi fi-d1">
+      <div id="cf-inner">
+        <div class="form-title">Request a Free Quote</div>
+        <p class="form-sub">Fill in your details and we'll get back to you within 24 hours.</p>
+        <div class="fg-row">
+          <div class="fg">
+            <label>Name</label>
+            <input type="text" id="cf-name" placeholder="Mario Rossi">
+          </div>
+          <div class="fg">
+            <label>Country</label>
+            <select id="cf-country">
+              <option value="">Select...</option>
+              <option>Italy 🇮🇹</option>
+              <option>Albania 🇦🇱</option>
+              <option>Germany 🇩🇪</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="fg">
+          <label>Email</label>
+          <input type="email" id="cf-email" placeholder="mario@email.com">
+        </div>
+        <div class="fg">
+          <label>WhatsApp / Phone</label>
+          <input type="tel" id="cf-phone" placeholder="+39 333 000 0000">
+        </div>
+        <div class="fg">
+          <label>Treatment Interested In</label>
+          <select id="cf-treatment">
+            <option value="">Select a treatment...</option>
+            <option>Dental Implants</option>
+            <option>Porcelain Veneers</option>
+            <option>Zirconia Crowns</option>
+            <option>Full Arch (All-on-4)</option>
+            <option>Invisalign & Braces</option>
+            <option>Teeth Whitening</option>
+            <option>Not sure — need consultation</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Additional Notes</label>
+          <textarea id="cf-notes" placeholder="Tell us about your situation, any X-rays available, preferred travel dates..."></textarea>
+        </div>
+        <button class="form-btn" onclick="submitContact()">Send Request →</button>
+      </div>
+      <div class="form-success" id="cf-success">
+        <div class="check">✓</div>
+        <h3>Request Received!</h3>
+        <p id="cf-success-msg">Thank you. Our team will contact you within 24 hours with your personalized quote.</p>
+        <button class="btn-ghost" style="margin-top: 1.5rem; width: 100%;" onclick="resetContact()">Send Another Request</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">FIDIA</div>
+    <div class="footer-tagline">Fare i Denti in Albania</div>
+  </div>
+  <div class="footer-center">
+    <div class="footer-flags">🇮🇹 🦷 🇦🇱</div>
+    <div class="footer-copy">© 2026 FIDIA. All rights reserved.</div>
+  </div>
+  <div class="footer-right">
+    info@fidia-albania.com<br>
+    +355 69 123 4567<br>
+    Tirana, Albania
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fi').forEach(el => observer.observe(el));
+
+  function submitContact() {
+    const name = document.getElementById('cf-name').value.trim();
+    const email = document.getElementById('cf-email').value.trim();
+    const phone = document.getElementById('cf-phone').value.trim();
+    const treatment = document.getElementById('cf-treatment').value;
+    if (!name || !email || !phone || !treatment) {
+      alert('Please fill in all required fields.');
+      return;
+    }
+    document.getElementById('cf-inner').style.display = 'none';
+    const s = document.getElementById('cf-success');
+    s.style.display = 'block';
+    document.getElementById('cf-success-msg').textContent =
+      `Thank you, ${name}! Our team will contact you within 24 hours about ${treatment}. Check your email at ${email}.`;
+  }
+
+  function resetContact() {
+    document.getElementById('cf-inner').style.display = 'block';
+    document.getElementById('cf-success').style.display = 'none';
+    ['cf-name','cf-email','cf-phone','cf-notes'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('cf-country').value = '';
+    document.getElementById('cf-treatment').value = '';
+  }
+</script>
+</body>
+</html>
